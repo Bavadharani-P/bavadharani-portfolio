@@ -1,0 +1,599 @@
+/* =======================
+   GOOGLE FONT
+======================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap');
+
+/* =======================
+   ROOT VARIABLES – ELEGANT PALETTE
+======================= */
+:root {
+  --bg-overlay: rgba(8, 12, 25, 0.88);
+
+  --glass-bg: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.18);
+
+  --text-main: #f9fafb;
+  --text-muted: rgba(229, 231, 235, 0.75);
+
+  /* Elegant gradients */
+  --accent: linear-gradient(135deg, #8b5cf6, #22d3ee);
+  --accent-soft: linear-gradient(135deg, #a78bfa, #67e8f9);
+
+  --highlight: #facc15; /* subtle gold */
+
+  --radius: 18px;
+  --shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* =======================
+   GLOBAL RESET
+======================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  background:
+    linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-main);
+  animation: fadeIn 1.2s ease-in;
+}
+
+/* =======================
+   PAGE FADE-IN
+======================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   NAVBAR
+======================= */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.navbar a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 30px;
+  transition: all 0.35s ease;
+}
+
+.navbar a:hover {
+  background: var(--accent);
+  color: #020617;
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+  transform: translateY(-3px);
+}
+
+/* =======================
+   MAIN WRAPPER
+======================= */
+.wrap {
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+/* =======================
+   MAIN CONTENT BOX
+======================= */
+main {
+  width: 100%;
+  max-width: 1000px;
+  padding: 38px;
+  background: var(--glass-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  animation: scaleUp 0.9s ease;
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =======================
+   HEADINGS
+======================= */
+h1 {
+  font-size: 2.5rem;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: 1.65rem;
+  margin-bottom: 18px;
+  padding-left: 14px;
+  border-left: 4px solid #8b5cf6;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+/* =======================
+   TEXT
+======================= */
+.text-muted {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+/* =======================
+   BUTTON
+======================= */
+.btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 30px;
+  border: none;
+  background: var(--accent);
+  color: #020617;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.btn:hover {
+  background: var(--accent-soft);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 14px 35px rgba(34, 211, 238, 0.55);
+}
+
+/* =======================
+   PROJECT CARDS
+======================= */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.10);
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  transition: all 0.45s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* =======================
+   EDUCATION TIMELINE
+======================= */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-top: 6px;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.8);
+}
+
+.edu {
+  color: var(--text-muted);
+}
+
+/* =======================
+   LISTS
+======================= */
+ul {
+  padding-left: 22px;
+}
+
+ul li {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+/* =======================
+   CONTACT FORM
+======================= */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input,
+textarea {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  padding: 13px;
+  border-radius: 14px;
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.6);
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer {
+  margin-top: 35px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 18px;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  main {
+    padding: 26px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+/* =======================
+   CONTACT SECTION STYLES
+======================= */
+
+/* Contact container */
+.contact-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Individual contact card */
+.contact-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 25px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow border animation */
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0.08;
+  transition: opacity 0.4s ease;
+}
+
+.contact-card:hover::before {
+  opacity: 0.18;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* Icon circle */
+.contact-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #020617;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.6);
+}
+
+/* Contact title */
+.contact-card h3 {
+  margin-bottom: 8px;
+}
+
+/* Contact text */
+.contact-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Contact links */
+.contact-card a {
+  color: #22d3ee;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-card a:hover {
+  color: var(--highlight);
+}
+
+/* =======================
+   SOCIAL LINKS
+======================= */
+.social-links {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+}
+
+.social-links a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--text-main);
+  transition: all 0.35s ease;
+}
+
+.social-links a:hover {
+  background: var(--accent);
+  color: #020617;
+  transform: translateY(-6px) rotate(6deg);
+  box-shadow: 0 12px 35px rgba(34, 211, 238, 0.55);
+}
+
+/* =======================
+   CONTACT FORM ENHANCEMENT
+======================= */
+.contact-form {
+  margin-top: 40px;
+}
+
+.contact-form button {
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+/* =======================
+   MOBILE OPTIMIZATION
+======================= */
+@media (max-width: 600px) {
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+
+  .contact-card {
+    padding: 20px;
+  }
+}
+/* =======================
+   PROFILE IMAGE (HOME)
+======================= */
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.profile-pic {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  padding: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.6);
+  transition: all 0.5s ease;
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Hover animation */
+.profile-pic:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 
+    0 0 60px rgba(6, 182, 212, 0.7),
+    0 0 100px rgba(124, 58, 237, 0.5);
+}
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.profile-pic {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .profile-pic {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* =======================
+   EDUCATION HIGHLIGHTS
+======================= */
+
+/* College name styling */
+.edu h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #f8fafc;
+  background: linear-gradient(90deg, #a78bfa, #22d3ee);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 6px;
+}
+
+/* Institution name */
+.edu strong {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(124, 58, 237, 0.18);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  color: #e9d5ff;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+/* Timeline card effect */
+.timeline .item {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  transition: all 0.4s ease;
+}
+
+/* Hover lift */
+.timeline .item:hover {
+  transform: translateX(8px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* Accent line glow */
+.timeline .dot {
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.9);
+}
+
+/* Education list */
+.edu ul li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.edu ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #22d3ee;
+  font-size: 0.8rem;
+}
+.edu-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #22d3ee, #7c3aed);
+  color: #020617;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* =======================
+   EDUCATION PAGE BACKGROUND
+======================= */
+.education-page {
+  background:
+    linear-gradient(rgba(8, 12, 30, 0.88), rgba(8, 12, 30, 0.88)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Badge styling */
+.edu-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #22d3ee, #7c3aed);
+  color: #020617;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
